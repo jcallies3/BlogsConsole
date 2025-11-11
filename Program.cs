@@ -7,7 +7,7 @@ var logger = LogManager.Setup().LoadConfigurationFromFile(path).GetCurrentClassL
 logger.Info("Program started");
 
 var db = new DataContext();
-var query = db.Blogs.OrderBy(b => b.Name);
+var query = db.Blogs.OrderBy(b => b.BlogId);
 
 do
 {
@@ -40,6 +40,38 @@ do
 
         db.AddBlog(blog);
         logger.Info("Blog added - {name}", name);
+    }
+    else if (choice == "3")
+    {
+        Console.WriteLine("Select the blog you would like to post to:");
+        foreach (var item in query)
+        {
+            Console.WriteLine(item.BlogId + ") " + item.Name);
+        }
+
+        string? entry = Console.ReadLine();
+        if (int.TryParse(entry, out int numEntry))
+        {
+            int blogid = 0;
+
+            foreach (var item in query)
+            {
+                if (item.BlogId == numEntry)
+                {
+                    blogid = item.BlogId;
+                }
+            }
+
+            if (blogid == 0)
+            {
+                logger.Error("There are no blogs saved with that Id");
+            }
+        }
+        else
+        {
+            logger.Error("Invalid Blog Id");
+        }
+
     }
     else if (string.IsNullOrEmpty(choice))
     {
