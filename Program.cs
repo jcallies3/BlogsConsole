@@ -81,6 +81,9 @@ do
 
                 // Create Post object
                 var post = new Post{ Title = postTitle, Content = postContent, BlogId = blogid};
+
+                // Add object to database
+                db.AddPost(post);
             }
         }
         else
