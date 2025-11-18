@@ -56,7 +56,7 @@ do
         if (int.TryParse(entry, out int numEntry))
         {
             int blogid = 0;
-            var blog = Blog();
+            var blog = new Blog();
 
             // Find matching blog id 
             foreach (var item in blogQuery)
@@ -64,6 +64,7 @@ do
                 if (item.BlogId == numEntry)
                 {
                     blog = item;
+                    blogid = item.BlogId;
                 }
             }
 
@@ -108,9 +109,25 @@ do
         // Grab posts
         if (entry == "0")
         {
+            Console.WriteLine(postQuery.Count() + " post(s) returned");
             foreach (var item in postQuery)
             {
-                Console.WriteLine("Blog: " + item.Blog + "\nTitle: " + item.Title + "\nContent: " + item.Content);
+                Console.WriteLine("Blog: " + item.Blog.Name + "\nTitle: " + item.Title + "\nContent: " + item.Content);
+            }
+        }
+        else
+        {
+            if (int.TryParse(entry, out int numEntry))
+            {
+                Console.WriteLine(postQuery.Where(p => p.BlogId == numEntry).Count() + " post(s) returned");
+                foreach (var item in postQuery.Where(p => p.BlogId == numEntry))
+                {
+                    Console.WriteLine("Blog: " + item.Blog.Name + "\nTitle: " + item.Title + "\nContent: " + item.Content);
+                }
+            }
+            else
+            {
+                logger.Error("Invalid option");
             }
         }
     }
