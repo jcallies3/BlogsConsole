@@ -56,13 +56,14 @@ do
         if (int.TryParse(entry, out int numEntry))
         {
             int blogid = 0;
+            var blog = Blog();
 
             // Find matching blog id 
             foreach (var item in blogQuery)
             {
                 if (item.BlogId == numEntry)
                 {
-                    blogid = item.BlogId;
+                    blog = item;
                 }
             }
 
@@ -80,7 +81,7 @@ do
                 string? postContent = Console.ReadLine();
 
                 // Create Post object
-                var post = new Post{ Title = postTitle, Content = postContent, BlogId = blogid};
+                var post = new Post{ Title = postTitle, Content = postContent, Blog = blog, BlogId = blog.BlogId};
 
                 // Add object to database
                 db.AddPost(post);
@@ -99,6 +100,18 @@ do
         foreach (var item in blogQuery)
         {
             Console.WriteLine(item.BlogId + ") Posts from " + item.Name);
+        }
+
+        // Gather user input
+        string? entry = Console.ReadLine();
+
+        // Grab posts
+        if (entry == "0")
+        {
+            foreach (var item in postQuery)
+            {
+                Console.WriteLine("Blog: " + item.Blog + "\nTitle: " + item.Title + "\nContent: " + item.Content);
+            }
         }
     }
     else if (string.IsNullOrEmpty(choice))
