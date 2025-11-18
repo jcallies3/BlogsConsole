@@ -7,7 +7,8 @@ var logger = LogManager.Setup().LoadConfigurationFromFile(path).GetCurrentClassL
 logger.Info("Program started");
 
 var db = new DataContext();
-var query = db.Blogs.OrderBy(b => b.BlogId);
+var blogQuery = db.Blogs.OrderBy(b => b.BlogId);
+var postQuery = db.Posts.OrderBy(p => p.PostId);
 
 do
 {
@@ -26,7 +27,7 @@ do
     {
         // Display all Blogs from the database
         Console.WriteLine("All blogs in the database:");
-        foreach (var item in query)
+        foreach (var item in blogQuery)
         {
             Console.WriteLine(item.Name);
         }
@@ -43,18 +44,21 @@ do
     }
     else if (choice == "3")
     {
+        // Display logs and gather user input
         Console.WriteLine("Select the blog you would like to post to:");
-        foreach (var item in query)
+        foreach (var item in blogQuery)
         {
             Console.WriteLine(item.BlogId + ") " + item.Name);
         }
-
         string? entry = Console.ReadLine();
+
+        // Check if user entered a number
         if (int.TryParse(entry, out int numEntry))
         {
             int blogid = 0;
 
-            foreach (var item in query)
+            // Find matching blog id 
+            foreach (var item in blogQuery)
             {
                 if (item.BlogId == numEntry)
                 {
@@ -65,6 +69,18 @@ do
             if (blogid == 0)
             {
                 logger.Error("There are no blogs saved with that Id");
+            }
+            else
+            {
+                // Gather post content
+                Console.WriteLine("Enter the Post Title:");
+                string? postTitle = Console.ReadLine();
+
+                Console.WriteLine("Enter the Post Content:");
+                string? postContent = Console.ReadLine();
+
+                // Create Post object
+                var post = new Post{ Title = postTitle, Content = postContent, BlogId = blogid};
             }
         }
         else
