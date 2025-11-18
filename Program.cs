@@ -92,6 +92,15 @@ do
         }
 
     }
+    if (choice == "4")
+    {
+        // Display all Blogs from the database
+        Console.WriteLine("Select the blog's posts to display:\n0) Posts from all blogs");
+        foreach (var item in blogQuery)
+        {
+            Console.WriteLine(item.BlogId + ") Posts from " + item.Name);
+        }
+    }
     else if (string.IsNullOrEmpty(choice))
     {
         break;
